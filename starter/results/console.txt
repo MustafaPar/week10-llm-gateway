@@ -1,0 +1,28 @@
+warm-up of ollama/llama3.1:8b: 30.11s (not measured)
+[easy] model=ollama/llama3.1:8b latency=2.35s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.10s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.09s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.08s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.10s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.08s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.10s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.08s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.08s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.08s cost=$0.000000
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.46s cost=$0.000794
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.58s cost=$0.001051
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.15s cost=$0.000868
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.32s cost=$0.000832
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.51s cost=$0.001094
+[hard] model=gemini/gemini-3.5-flash-lite latency=0.92s cost=$0.000564
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.62s cost=$0.000896
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.78s cost=$0.001254
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.34s cost=$0.000982
+[hard] model=gemini/gemini-3.5-flash-lite latency=1.94s cost=$0.001421
+wrote results/routed.jsonl (20 requests)
+[easy] primary gemini/gemini-3.5-flash-lite failed (RateLimitError); falling back to ollama/llama3.1:8b
+[easy] primary gemini/gemini-3.5-flash-lite failed (RateLimitError); falling back to ollama/llama3.1:8b
+[easy] primary gemini/gemini-3.5-flash-lite failed (RateLimitError); falling back to ollama/llama3.1:8b
+wrote results/always-strong.jsonl (10 requests)   [unpaced run: hit the 15 requests/min limit; later renamed always-strong-unpaced-15rpm-hit.jsonl]
+total wall time 56s
+wrote results/always-strong.jsonl (10 requests)

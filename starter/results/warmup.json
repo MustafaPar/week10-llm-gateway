@@ -1,0 +1,12 @@
+{
+  "task": "warmup",
+  "requested_model": "ollama/llama3.1:8b",
+  "used_model": "ollama/llama3.1:8b",
+  "fell_back": false,
+  "latency_s": 5.013409699982731,
+  "prompt_tokens": 19,
+  "completion_tokens": 2,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.0,
+  "error": null
+}

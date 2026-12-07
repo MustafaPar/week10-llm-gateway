@@ -1,0 +1,51 @@
+warm-up of ollama/llama3.1:8b: 26.70s (not measured)
+[easy] model=ollama/llama3.1:8b latency=2.32s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.10s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.09s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.09s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.09s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.09s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.11s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.09s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.11s cost=$0.000000
+[easy] model=ollama/llama3.1:8b latency=0.10s cost=$0.000000
+[hard] model=gemini/gemini-3.6-flash latency=6.73s cost=$0.005036
+[hard] model=gemini/gemini-3.6-flash latency=45.99s cost=$0.007376
+[hard] model=gemini/gemini-3.6-flash latency=10.24s cost=$0.004133
+[hard] primary gemini/gemini-3.6-flash failed (Timeout); falling back to gemini/gemini-3.5-flash-lite
+[hard] model=gemini/gemini-3.5-flash-lite (fallback) latency=61.28s cost=$0.000812
+[hard] primary gemini/gemini-3.6-flash failed (Timeout); falling back to gemini/gemini-3.5-flash-lite
+[hard] model=gemini/gemini-3.5-flash-lite (fallback) latency=61.75s cost=$0.001097
+[hard] model=gemini/gemini-3.6-flash latency=5.18s cost=$0.003332
+[hard] model=gemini/gemini-3.6-flash latency=6.97s cost=$0.004492
+[hard] primary gemini/gemini-3.6-flash failed (Timeout); falling back to gemini/gemini-3.5-flash-lite
+[hard] model=gemini/gemini-3.5-flash-lite (fallback) latency=61.79s cost=$0.001289
+[hard] primary gemini/gemini-3.6-flash failed (Timeout); falling back to gemini/gemini-3.5-flash-lite
+[hard] model=gemini/gemini-3.5-flash-lite (fallback) latency=61.49s cost=$0.001002
+[hard] primary gemini/gemini-3.6-flash failed (Timeout); falling back to gemini/gemini-3.5-flash-lite
+[hard] model=gemini/gemini-3.5-flash-lite (fallback) latency=61.70s cost=$0.001244
+wrote results/routed.jsonl (20 requests)
+[easy] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[easy] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (ServiceUnavailableError); falling back to gemini/gemini-3.5-flash-lite
+[hard] primary gemini/gemini-3.6-flash failed (RateLimitError); falling back to gemini/gemini-3.5-flash-lite
+wrote results/always-strong.jsonl (20 requests)
+total wall time 483s
+
+[exited with code 0]

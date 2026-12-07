@@ -1,0 +1,57 @@
+## hard primary: unknown model id (provider error) -> local fallback
+overrides: {"HARD_MODEL": "gemini/gemini-model-that-does-not-exist"}
+  result: answered
+  used_model: ollama/llama3.1:8b
+  fell_back: True
+  latency_s: 11.94
+  primary_error: NotFoundError: litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-model-that-does-not-exist is not found for API version v1alpha, or is not supported for generateC
+  answer_start: **Bug:** Division by Zero
+
+The bug in this code is that it will raise a `ZeroDiv
+  attempts: ['gemini/gemini-model-that-does-not-exist', 'ollama/llama3.1:8b']
+
+## hard primary: retired model (Google 404, seen for real on gemini-2.5-flash) -> local fallback
+overrides: {"HARD_MODEL": "gemini/gemini-2.5-flash"}
+  result: answered
+  used_model: ollama/llama3.1:8b
+  fell_back: True
+  latency_s: 11.2
+  primary_error: NotFoundError: litellm.NotFoundError: GeminiException - {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/g
+  answer_start: ### Bug in the Code
+
+The bug in this code is that it does not handle the case wh
+  attempts: ['gemini/gemini-2.5-flash', 'ollama/llama3.1:8b']
+
+## hard primary: timeout (0.5 s limit on the primary, 120 s on the fallback) -> local fallback
+overrides: {"LLM_TIMEOUT_S": "0.5", "FALLBACK_TIMEOUT_S": "120"}
+  result: answered
+  used_model: ollama/llama3.1:8b
+  fell_back: True
+  latency_s: 12.19
+  primary_error: Timeout: litellm.Timeout: Read timed out. Timeout passed=0.5, time taken=0.586 seconds
+  answer_start: **Bug Explanation**
+
+The bug in this code is that it does not handle the case wh
+  attempts: ['gemini/gemini-3.5-flash-lite', 'ollama/llama3.1:8b']
+
+## easy primary: local model missing (Ollama error) -> hosted fallback
+overrides: {"EASY_MODEL": "ollama/no-such-model:1b"}
+  result: answered
+  used_model: gemini/gemini-3.5-flash-lite
+  fell_back: True
+  latency_s: 5.19
+  primary_error: NotFoundError: litellm.NotFoundError: OllamaException - {"error":"model 'no-such-model:1b' not found"}
+  answer_start: Positive
+  attempts: ['ollama/no-such-model:1b', 'gemini/gemini-3.5-flash-lite']
+
+## primary AND fallback broken: must raise after 2 attempts, not loop
+overrides: {"HARD_MODEL": "gemini/gemini-model-that-does-not-exist", "HARD_FALLBACK_MODEL": "ollama/another-missing-model:1b"}
+  result: raised
+  error: NotFoundError: litellm.NotFoundError: OllamaException - {"error":"model 'another-missing-model:1b' not found"}
+  attempts: ['gemini/gemini-model-that-does-not-exist', 'ollama/another-missing-model:1b']
