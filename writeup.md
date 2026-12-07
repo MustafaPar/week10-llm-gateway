@@ -103,7 +103,7 @@ unaffected.
 | Route | Model used | Requests | Fallbacks | Latency mean / p50 / p95 / max (s) | Tokens in / out (mean) | Cost per request | Cost of 10 | Quality |
 |---|---|---|---|---|---|---|---|---|
 | easy → local | `ollama/llama3.1:8b` | 10 | 0 | 0.32 / 0.08 / 2.35 / 2.35 | 34 / 2 | $0 | $0 | 8/10 exact labels |
-| hard → hosted | `gemini/gemini-3.5-flash-lite` | 10 | 0 | 1.46 / 1.46 / 1.94 / 1.94 | 49 / 384 | $0.000975 | $0.00976 | 20/20 hand grade |
+| hard → hosted | `gemini/gemini-3.5-flash-lite` | 10 | 0 | 1.46 / 1.46 / 1.94 / 1.94 | 49 / 384 | $0.000975 | $0.009755 | 20/20 hand grade |
 
 **Comparison runs** (same prompts, to judge the policy):
 
@@ -141,14 +141,16 @@ unaffected.
 4. Escalate to a Flash-class model only when Flash-Lite's answer is rejected, for example by a
    failing test or a reviewer. Do not use it by default.
 
-**Projected savings** at this 50/50 task mix, from the measured costs:
+**Projected savings** at this 50/50 task mix. The "Basis" column says which figures come entirely
+from measured requests and which rely on an assumption. All costs are list prices computed from
+real token counts; per-1M figures simply scale the per-request cost.
 
-| Policy | Cost per request | Per 1M requests | Routed policy saves |
-|---|---|---|---|
-| **Routed (recommended)** | **$0.000488** | **$488** | — |
-| Always Flash-Lite | $0.000492 | $492 | 0.9% |
-| Always `gemini-3.6-flash` | ≥ $0.002437 | ≥ $2,437 | **≥ 80%** |
-| Always `gemini-3.6-flash` from 1 Jan 2027 (Google doubles its price) | ≥ $0.004874 | ≥ $4,874 | **≥ 90%** |
+| Policy | Cost per request | Per 1M requests | Routed policy saves | Basis |
+|---|---|---|---|---|
+| **Routed (recommended)** | **$0.000488** | **$488** | — | **Measured:** all 20 routed requests |
+| Always Flash-Lite | $0.000492 | $492 | 0.9% | **Measured:** 10 easy requests on Flash-Lite plus the 10 routed hard requests (same model, same prompts) |
+| Always `gemini-3.6-flash` | ≥ $0.002437 | ≥ $2,437 | **≥ 80%** | **Partly measured, lower bound:** hard cost is the mean of the 5 attempt-1 requests that answered; easy cost is unmeasured and set to $0 |
+| Always `gemini-3.6-flash` from 1 Jan 2027 | ≥ $0.004874 | ≥ $4,874 | **≥ 90%** | **Estimate:** the row above at the doubled price on Google's pricing page; not measured |
 
 How to read the table:
 - **"Always Flash-Lite" barely costs more.** The honest finding is that sending *sentiment* to the
