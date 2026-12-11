@@ -1,7 +1,7 @@
 """The 20 measurement inputs: 10 per task, written for this assignment.
 
-Sentiment items carry the label I expect, so accuracy can be scored automatically. Bug items
-carry the defect I planted, so each explanation can be graded by hand against it.
+Sentiment items carry the expected label, so accuracy can be scored automatically. Bug items
+carry a planted defect, so each explanation can be graded against it.
 """
 
 SENTIMENT = [

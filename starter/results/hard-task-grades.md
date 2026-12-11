@@ -1,7 +1,7 @@
-# Hard task (bug explanation): hand grades
+# Hard task (bug explanation): grades by Claude Code
 
-**Grader:** I graded every answer by reading it against the bug I planted (`inputs.py`). The scores
-are my own judgement. They are not an automated metric.
+**Grader:** Claude Code graded every answer by reading it against the planted bug (`inputs.py`). The scores
+are its judgement, not an automated metric, and no person checked them independently.
 
 **Rubric:**
 - **2:** names the planted bug and gives a correct fix.
@@ -10,8 +10,8 @@ are my own judgement. They are not an automated metric.
 - **0:** misses the planted bug.
 
 **Item 8 is a flawed test item.** `a * 1.1 == b * 1.1` multiplies both sides by the same factor,
-so for equal inputs it is always `True`. The "float equality" bug I meant to plant cannot actually
-occur here. I found this while grading, after collecting the data. Totals are therefore given
+so for equal inputs it is always `True`. The intended "float equality" bug cannot actually
+occur here. This was found while grading, after collecting the data. Totals are therefore given
 with and without item 8.
 
 | # | Planted bug | llama3.1:8b (local) | gemini-3.5-flash-lite | gemini-3.6-flash (attempt 1) |

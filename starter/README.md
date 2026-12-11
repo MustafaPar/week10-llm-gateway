@@ -48,4 +48,4 @@ python fallback_demo.py                # real-call fallback scenarios -> results
 - `measure.py`, `summarize.py` — measurement runner and summary table
 - `fallback_demo.py` — breaks the primary on purpose and records what the gateway did
 - `test_gateway.py` — offline unit tests
-- `results/` — raw request logs, summary and hand grades used in `../writeup.md`
+- `results/` — raw request logs, summary and Claude Code's grades used in `../writeup.md`
