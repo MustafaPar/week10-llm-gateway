@@ -149,17 +149,19 @@ real token counts; per-1M figures simply scale the per-request cost.
 |---|---|---|---|---|
 | **Routed (recommended)** | **$0.000488** | **$488** | — | **Measured:** all 20 routed requests |
 | Always Flash-Lite | $0.000492 | $492 | 0.9% | **Measured:** 10 easy requests on Flash-Lite plus the 10 routed hard requests (same model, same prompts) |
-| Always `gemini-3.6-flash` | ≥ $0.002437 | ≥ $2,437 | **≥ 80%** | **Partly measured, lower bound:** hard cost is the mean of the 5 attempt-1 requests that answered; easy cost is unmeasured and set to $0 |
-| Always `gemini-3.6-flash` from 1 Jan 2027 | ≥ $0.004874 | ≥ $4,874 | **≥ 90%** | **Estimate:** the row above at the doubled price on Google's pricing page; not measured |
+| Always `gemini-3.6-flash` | ≈ $0.002437 | ≈ $2,437 | **≈ 80%** | **Estimate, extrapolated:** the mean cost of the 5 attempt-1 hard requests that answered is applied to all 10; easy cost is unmeasured and set to $0 |
+| Always `gemini-3.6-flash` from 1 Jan 2027 | ≈ $0.004874 | ≈ $4,874 | **≈ 90%** | **Estimate:** the row above at the doubled price on Google's pricing page; not measured |
 
 How to read the table:
 - **"Always Flash-Lite" barely costs more.** The honest finding is that sending *sentiment* to the
   local model saves almost nothing, because a one-word answer costs $0.000009 even on a hosted
   model. Most of the money depends on *which model handles the hard task*.
-- **The ≥ figures are lower bounds.** They count only the hard half. The cost of
-  `gemini-3.6-flash` on the easy task could not be measured, because every one of those requests
-  hit 503 or 429, so I set it to $0 instead of guessing. Its thinking tokens would only make the
-  real savings larger.
+- **The ≈ figures are estimates, not lower bounds.** Only 5 of the 10 hard requests to
+  `gemini-3.6-flash` returned a cost ($0.024368 in total); the other 5 timed out. The 80% assumes
+  those 5 would have cost the same on average. The easy half could not be measured either, because
+  every one of those requests hit 503 or 429, so I set it to $0 instead of guessing.
+- **What the measurements alone support is at least 60%.** Counting every unmeasured request as $0,
+  the baseline costs $0.024368 for the 20 requests, against $0.009755 for the routed run.
 - **The 80% saving holds only while quality stays acceptable.** This is the hard-task model choice
   (Flash-Lite over 3.6-flash) together with free local sentiment. It is supported here by 10 graded
   items, which is too few to generalize from. I would keep watching quality before trusting it at
@@ -180,7 +182,7 @@ providers, logs every request, and takes routing from configuration.
 **Measure before routing.** The measurements also overturned my starting assumption.
 - Routing the cheap task to a free model saved under 1%, because the hard task is where the cost
   is.
-- The biggest saving, at least 80%, came from noticing that the cheaper hosted model was just as
+- The biggest saving, an estimated 80%, came from noticing that the cheaper hosted model was just as
   good on the hard task.
 
 So a team should treat model choice as a measured, versioned decision, owned like any other
