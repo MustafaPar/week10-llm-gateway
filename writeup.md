@@ -5,7 +5,8 @@ commit is the unmodified starter. The run instructions are in [`starter/README.m
 
 **Who did what:** I set up the Gemini API key, and asked for measured and estimated savings
 to be kept apart and for limitations to be reported. Claude Code wrote the gateway, the tests and the test
-inputs, ran the measurements, graded the answers and drafted this writeup.
+inputs, ran the measurements, graded the answers and drafted this writeup (except "What I learned").
+The reflections are based on my own thoughts and were translated from Turkish into English with AI assistance.
 
 **Evidence:** [`starter/results/`](starter/results/) holds every measured request:
 - raw JSONL logs, one per run, with outputs, tokens, cost and errors;
@@ -174,22 +175,9 @@ How to read the table:
 
 ## 4. What I learned
 
-**Model calls need infrastructure.** Treating model calls as infrastructure paid off within one
-afternoon:
-- a model I planned to use had been retired;
-- the "stronger" model was overloaded, limited to 20 requests a day, and slow enough to time out
-  half the time;
-- the free tier's 15-requests-per-minute limit broke my own benchmark.
-
-The gateway absorbed every one of these failures without code changes. It falls back across
-providers, logs every request, and takes routing from configuration.
-
-**Measure before routing.** The measurements also overturned my starting assumption.
-- Routing the cheap task to a free model saved under 1%, because the hard task is where the cost
-  is.
-- The biggest saving, an estimated 80%, came from noticing that the cheaper hosted model was just as
-  good on the hard task.
-
-So a team should treat model choice as a measured, versioned decision, owned like any other
-dependency: logged per request, with quality checks, timeouts, quotas and price changes visible.
-It should not be picked once by reputation.
+I want the model to be chosen according to the project's requirements, unnecessary token costs to be
+avoided, and human approval to be required for important decisions. Response quality is more
+important to me than speed. Even if the cost increases, I would still find response quality more
+important. I would want it to switch to another model only with my approval, because the model I
+chose for that project might actually be more effective, and I would not want it to change models on
+its own just because my chosen model is not working.
